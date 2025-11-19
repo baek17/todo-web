@@ -2,6 +2,10 @@
  * 할 일 관리 애플리케이션
  */
 
+// TODO: 로컬스토리지에 저장 기능 추가
+// TODO: 할 일 수정 기능 구현
+// FIXME: 삭제 버튼 이벤트 리스너 중복 문제
+
 // 상태 관리
 let todos = [];
 let currentFilter = 'all';
