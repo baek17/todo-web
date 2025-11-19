@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>할 일 관리</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>할 일 관리</h1>
+            <p class="stats">
+                총 <span id="total-count">0</span>개 |
+                완료 <span id="completed-count">0</span>개 |
+                미완료 <span id="pending-count">0</span>개
+            </p>
+        </header>
+
+        <main>
+            <!-- 할 일 입력 폼 -->
+            <form id="todo-form" class="todo-form">
+                <input
+                    type="text"
+                    id="todo-input"
+                    placeholder="할 일을 입력하세요..."
+                    autocomplete="off"
+                    required
+                >
+                <button type="submit" class="btn btn-primary">추가</button>
+            </form>
+
+            <!-- 필터 버튼 -->
+            <div class="filter-buttons">
+                <button class="btn btn-filter active" data-filter="all">전체</button>
+                <button class="btn btn-filter" data-filter="pending">미완료</button>
+                <button class="btn btn-filter" data-filter="completed">완료</button>
+            </div>
+
+            <!-- 할 일 목록 -->
+            <ul id="todo-list" class="todo-list">
+                <!-- 할 일 항목이 여기에 추가됩니다 -->
+            </ul>
+
+            <!-- 빈 상태 메시지 -->
+            <div id="empty-message" class="empty-message">
+                <p>할 일이 없습니다.</p>
+                <p>새로운 할 일을 추가해보세요!</p>
+            </div>
+        </main>
+
+        <footer>
+            <button id="clear-completed" class="btn btn-danger">완료된 항목 삭제</button>
+        </footer>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
