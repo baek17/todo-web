@@ -29,6 +29,9 @@ build/
 .env.local
 .env.*.local
 
+# Supabase config (contains API keys)
+supabase-config.js
+
 # Cache
 .cache/
 .tmp/

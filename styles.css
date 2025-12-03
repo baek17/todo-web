@@ -12,6 +12,56 @@ body {
     padding: 20px;
 }
 
+/* 스크린 리더 전용 (시각적으로 숨김) */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* 포커스 스타일 - 키보드 접근성 */
+:focus {
+    outline: 3px solid #ffd700;
+    outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+:focus-visible {
+    outline: 3px solid #ffd700;
+    outline-offset: 2px;
+}
+
+/* 고대비 모드 지원 */
+@media (prefers-contrast: high) {
+    .btn {
+        border: 2px solid currentColor;
+    }
+
+    .todo-item {
+        border: 2px solid #333;
+    }
+}
+
+/* 모션 감소 설정 지원 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 /* 컨테이너 */
 .container {
     max-width: 500px;
@@ -30,14 +80,49 @@ header {
     text-align: center;
 }
 
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
 header h1 {
     font-size: 2rem;
-    margin-bottom: 10px;
+    margin: 0;
+}
+
+/* 언어 선택기 */
+.language-select {
+    padding: 6px 10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.language-select:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.language-select:focus {
+    outline: 3px solid #ffd700;
+    outline-offset: 2px;
+}
+
+.language-select option {
+    background: #667eea;
+    color: white;
 }
 
 .stats {
     font-size: 0.9rem;
-    opacity: 0.9;
+    /* 색상 대비 개선: opacity 대신 실제 색상 사용 (WCAG AA 4.5:1) */
+    color: rgba(255, 255, 255, 0.95);
 }
 
 .stats span {
@@ -111,7 +196,8 @@ main {
     flex: 1;
     padding: 10px;
     background: #f5f5f5;
-    color: #666;
+    /* 색상 대비 개선: #666 → #595959 (WCAG AA 4.5:1) */
+    color: #595959;
 }
 
 .btn-filter.active {
@@ -152,7 +238,8 @@ main {
 
 .todo-item.completed .todo-text {
     text-decoration: line-through;
-    color: #999;
+    /* 색상 대비 개선: #999 → #767676 (WCAG AA 4.5:1) */
+    color: #767676;
 }
 
 /* 체크박스 */
@@ -168,13 +255,15 @@ main {
     flex: 1;
     font-size: 1rem;
     word-break: break-word;
+    cursor: pointer;
 }
 
 /* 삭제 버튼 */
 .todo-delete {
     background: none;
     border: none;
-    color: #999;
+    /* 색상 대비 개선: #999 → #767676 (WCAG AA 4.5:1) */
+    color: #767676;
     font-size: 1.2rem;
     cursor: pointer;
     padding: 4px 8px;
@@ -191,7 +280,8 @@ main {
 .empty-message {
     text-align: center;
     padding: 40px 20px;
-    color: #999;
+    /* 색상 대비 개선: #999 → #767676 (WCAG AA 4.5:1) */
+    color: #767676;
     display: none;
 }
 
